@@ -1,6 +1,5 @@
 # Kanban Task Manager
 
-<<<<<<< HEAD
 A responsive Kanban task board web application built with HTML, CSS, and vanilla JavaScript. It features a glossy deep-blue aesthetic paired with crisp white UI cards and uses browser localStorage so tasks stay saved across refreshes.
 
 ## Features
@@ -56,4 +55,3 @@ A responsive Kanban task board web application built with HTML, CSS, and vanilla
 ## Deployment & Links
 - **GitHub Repository:** `https://github.com/blessingonyinye123/kanban-task-board`
 - **Live Demo (Vercel):** `https://kanban-task-board-app-azure.vercel.app`
->>>>>>> 51249da2f9845ac14244a37fa75fce2a1e150a37
