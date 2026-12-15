@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Kanban Board</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>KANBAN TASK BOARD</h1>
+  </header>
+
+  <main id="app">
+    <!-- Add Task Form -->
+    <form id="task-form">
+      <input id="task-title" type="text" placeholder="Enter a task..." required />
+      <select id="task-priority" aria-label="Priority">
+        <option value="Low">Low</option>
+        <option value="Medium" selected>Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button type="submit">Add Task</button>
+    </form>
+
+    <!-- Live Search, Priority Filter, Reset Filters & Clear All Bar -->
+    <div id="controls">
+      <input id="search-input" type="search" placeholder="Search tasks..." aria-label="Search tasks" />
+      <select id="filter-priority" aria-label="Filter by priority">
+        <option value="All">All Priorities</option>
+        <option value="Low">Low</option>
+        <option value="Medium">Medium</option>
+        <option value="High">High</option>
+      </select>
+      <button id="reset-filters-btn" type="button">Reset Filters</button>
+      <button id="clear-all-btn" type="button">Clear All</button>
+    </div>
+
+    <!-- Edit Task Box (Hidden until Edit is clicked) -->
+    <div id="edit-panel" class="hidden" role="dialog" aria-modal="true" aria-labelledby="edit-panel-title">
+      <form id="edit-form">
+        <div class="edit-panel-header">
+          <h2 id="edit-panel-title">Edit Task</h2>
+          <button id="cancel-edit-btn" type="button" class="btn-small">Cancel</button>
+        </div>
+        <div class="edit-fields">
+          <input id="edit-task-title" type="text" placeholder="Task title..." required />
+          <select id="edit-task-priority" aria-label="Edit priority">
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+          <button type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3-Column Kanban Board -->
+    <section id="board">
+      <div class="column" data-status="todo">
+        <div class="column-header">
+          <h2>To Do</h2>
+          <span class="task-count" id="count-todo">0</span>
+        </div>
+        <div class="task-list" id="list-todo" data-status="todo"></div>
+      </div>
+
+      <div class="column" data-status="in-progress">
+        <div class="column-header">
+          <h2>In Progress</h2>
+          <span class="task-count" id="count-in-progress">0</span>
+        </div>
+        <div class="task-list" id="list-in-progress" data-status="in-progress"></div>
+      </div>
+
+      <div class="column" data-status="completed">
+        <div class="column-header">
+          <h2>Completed</h2>
+          <span class="task-count" id="count-completed">0</span>
+        </div>
+        <div class="task-list" id="list-completed" data-status="completed"></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
